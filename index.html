@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudio Creativo L&amp;A · Identidad y estrategia</title>
 <meta name="description" content="Estudio Creativo L&A: identidad de marca y estrategia de marketing desde Mendoza. Somos Luciana Aranda y Agostina Lopez. Estrategia para destacar, creatividad para conectar.">
-<meta name="theme-color" content="#7B2D33">
+<meta name="theme-color" content="#71372E">
 <meta property="og:title" content="Estudio Creativo L&A · Identidad y estrategia">
 <meta property="og:description" content="Estrategia para destacar, creatividad para conectar. Identidad de marca y marketing desde Mendoza.">
 <meta property="og:image" content="img/juntas.jpg">
@@ -13,12 +13,14 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <div class="petalos" aria-hidden="true"></div>
+<div class="velo" id="velo"></div>
 
 <header class="nav" id="nav">
   <a href="#inicio" class="nav-logo" aria-label="Estudio Creativo L&A, inicio">
@@ -48,6 +50,13 @@
       <a href="https://ig.me/m/luyagos.creativo" target="_blank" rel="noopener" class="btn">Contanos tu proyecto</a>
       <a href="#test" class="btn btn-borde">¿Qué necesita tu marca? →</a>
     </div>
+    <nav class="destacadas revelar" aria-label="Destacadas">
+      <a href="#estudio" class="destacada"><span><img src="img/libreria.jpg" alt=""></span>El estudio</a>
+      <a href="#servicios" class="destacada"><span>✿</span>Servicios</a>
+      <a href="#proceso" class="destacada"><span>✦</span>Proceso</a>
+      <a href="#nosotras" class="destacada"><span><img src="img/juntas.jpg" alt=""></span>Nosotras</a>
+      <a href="#test" class="destacada"><span>♡</span>Test</a>
+    </nav>
   </div>
   <div class="hero-foto revelar">
     <div class="arco"><img src="img/juntas.jpg" alt="Luciana Aranda y Agostina Lopez, fundadoras del Estudio Creativo L&A" width="436" height="772"></div>
@@ -112,6 +121,7 @@
       <p>Una charla para mirar tu marca con ojos frescos y salir con próximos pasos concretos.</p>
     </article>
   </div>
+  <div class="puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i></div>
 </section>
 
 <!-- PROCESO -->
@@ -156,10 +166,17 @@
       </div>
     </article>
   </div>
-  <div class="galeria">
-    <img src="img/luciana-2.jpg" alt="Luciana Aranda" loading="lazy" class="revelar">
-    <img src="img/juntas.jpg" alt="Lu y Agos" loading="lazy" class="revelar">
-    <img src="img/agostina-2.jpg" alt="Agostina Lopez" loading="lazy" class="revelar">
+  <div class="feed revelar">
+    <div class="feed-cabecera">
+      <span class="sello">L<i>y</i>A</span>
+      <div><b>luyagos.creativo</b><small>Estudio Creativo L&amp;A · identidad y estrategia</small></div>
+      <a href="https://www.instagram.com/luyagos.creativo/" target="_blank" rel="noopener" class="btn btn-chico">Seguinos en Instagram</a>
+    </div>
+    <div class="galeria">
+      <a href="https://www.instagram.com/luyagos.creativo/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="img/juntas.jpg" alt="Lu y Agos" loading="lazy"></a>
+      <a href="https://www.instagram.com/lu.aranda/" target="_blank" rel="noopener" aria-label="Instagram de Luciana"><img src="img/luciana-2.jpg" alt="Luciana Aranda" loading="lazy"></a>
+      <a href="https://www.instagram.com/lopez_agostina/" target="_blank" rel="noopener" aria-label="Instagram de Agostina"><img src="img/agostina-2.jpg" alt="Agostina Lopez" loading="lazy"></a>
+    </div>
   </div>
 </section>
 
@@ -177,6 +194,7 @@
   <h2 class="revelar">¿Hacemos crecer <em>tu marca</em> juntas?</h2>
   <p class="revelar">Escribinos por Instagram y te respondemos con una primera idea para tu proyecto.</p>
   <a href="https://ig.me/m/luyagos.creativo" target="_blank" rel="noopener" class="btn btn-claro revelar">Mandanos un mensaje ♡</a>
+  <p class="firma revelar">con cariño, Lu &amp; Agos</p>
 </section>
 
 </main>

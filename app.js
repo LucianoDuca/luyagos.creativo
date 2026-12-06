@@ -19,13 +19,36 @@ document.getElementById('anio').textContent = new Date().getFullYear();
 // menú del celular
 const ham = document.getElementById('hamburguesa');
 const menu = document.getElementById('menu');
-ham.addEventListener('click', () => {
-  const abierto = menu.classList.toggle('abierto');
-  ham.setAttribute('aria-expanded', abierto);
-});
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  menu.classList.remove('abierto'); ham.setAttribute('aria-expanded', false);
-}));
+const velo = document.getElementById('velo');
+function menuAbierto(si) {
+  menu.classList.toggle('abierto', si);
+  velo.classList.toggle('visible', si);
+  document.body.classList.toggle('menu-abierto', si);
+  ham.setAttribute('aria-expanded', si);
+  ham.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+}
+ham.addEventListener('click', () => menuAbierto(!menu.classList.contains('abierto')));
+velo.addEventListener('click', () => menuAbierto(false));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuAbierto(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menuAbierto(false); });
+matchMedia('(min-width: 921px)').addEventListener('change', e => { if (e.matches) menuAbierto(false); });
+
+// sección activa en el menú
+const enlaces = [...menu.querySelectorAll('a[href^="#"]')];
+const obsSec = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => obsSec.observe(s));
+
+// puntitos del carrusel de servicios (celular)
+const tarjetas = document.querySelector('.tarjetas');
+const puntos = [...document.querySelectorAll('.puntos i')];
+tarjetas.addEventListener('scroll', () => {
+  const t = tarjetas.children[0];
+  if (!t) return;
+  const i = Math.round(tarjetas.scrollLeft / (t.offsetWidth + 16));
+  puntos.forEach((p, k) => p.classList.toggle('activo', k === Math.min(i, puntos.length - 1)));
+}, { passive: true });
 
 // aparecer al hacer scroll
 const obs = new IntersectionObserver(entradas => {
@@ -46,7 +69,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!quieto) {
   const cont = document.querySelector('.petalos');
   const formas = ['✿', '♡', '✦', '❀'];
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < (innerWidth < 640 ? 8 : 14); i++) {
     const p = document.createElement('span');
     p.className = 'petalo';
     p.textContent = formas[i % formas.length];
